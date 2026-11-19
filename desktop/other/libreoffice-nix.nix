@@ -4,6 +4,7 @@
     libreoffice
     hunspell
     hunspellDicts.en-au-large
+    zotero
   ];
 
   environment.variables.DICPATH = "${pkgs.hunspellDicts.en-au-large}/share/hunspell";
