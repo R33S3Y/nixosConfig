@@ -9,5 +9,9 @@
 
   environment.variables.DICPATH = "${pkgs.hunspellDicts.en-au-large}/share/hunspell";
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
+
   # org.openoffice.Office.Linguistic.General.DefaultLocale
 }
