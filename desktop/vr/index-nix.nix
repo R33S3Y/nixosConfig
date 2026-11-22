@@ -77,6 +77,7 @@
             domain = "gitlab.freedesktop.org";
             owner = "monado";
             repo = "monado";
+            rev = "2069b76b3a66fb5916e3cedae84d9524c1ebab4a";
           };
         });
       };
