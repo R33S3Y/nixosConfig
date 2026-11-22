@@ -31,6 +31,10 @@
     enable = true;
     defaultRuntime = true;
     highPriority = true;
+    package = pkgs.monado.overrideAttrs (old: {
+      version = "git"; # usually harmless to omit
+      src = ../../../monado;
+    });
   };
 
   environment.systemPackages = with pkgs; [
