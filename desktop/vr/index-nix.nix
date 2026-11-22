@@ -33,7 +33,7 @@
     highPriority = true;
     package = pkgs.monado.overrideAttrs (old: {
       version = "git"; # usually harmless to omit
-      src = ./monado;
+      src = fetchGit ../../../monado;
     });
   };
 
