@@ -72,8 +72,8 @@
     (final: prev: {
       internal = (prev.internal or { }) // {
         monado-git = prev.monado.overrideAttrs (old: {
-          version = "git"; # usually harmless to omit
-          src = prev.fetchFromGitlab {
+          version = "git";
+          src = prev.fetchFromGitLab {
             domain = "gitlab.freedesktop.org";
             owner = "monado";
             repo = "monado";
