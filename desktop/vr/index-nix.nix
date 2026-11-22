@@ -31,10 +31,7 @@
     enable = true;
     defaultRuntime = true;
     highPriority = true;
-    package = pkgs.monado.overrideAttrs (old: {
-      version = "git"; # usually harmless to omit
-      src = fetchGit ../../../monado;
-    });
+    package = pkgs.internal.monado-git;
   };
 
   environment.systemPackages = with pkgs; [
@@ -69,5 +66,21 @@
       );
     };
   };
+
+  # Monado Git
+  nixpkgs.overlays = [
+    (final: prev: {
+      internal = (prev.internal or { }) // {
+        monado-git = prev.monado.overrideAttrs (old: {
+          version = "git"; # usually harmless to omit
+          src = prev.fetchFromGitlab {
+            domain = "gitlab.freedesktop.org";
+            owner = "monado";
+            repo = "monado";
+          };
+        });
+      };
+    })
+  ];
 
 }
