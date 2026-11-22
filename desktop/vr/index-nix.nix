@@ -80,6 +80,7 @@
             rev = "2069b76b3a66fb5916e3cedae84d9524c1ebab4a";
             sha256 = "sha256-mhNliaQ4ArBjaIt2WmpP4puxAtyMcfOB+i6mc7q8kWA=";
           };
+          patches = [ ];
         });
       };
     })
