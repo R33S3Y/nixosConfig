@@ -89,7 +89,7 @@
             repo = "libsurvive";
             fetchSubmodules = true;
             rev = "44b1e2f0cb95e5697bc0b86f58fd8520a813b713";
-            hash = "";
+            hash = "sha256-+2FMtxX12f6NMJVwAv0647Tk7Ytg5aefLgyE7zst984=";
           };
           patches = [ ];
         });
