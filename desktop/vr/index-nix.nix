@@ -84,7 +84,7 @@
         });
         libsurvive-git = prev.libsurvive.overrideAttrs (old: {
           version = "git";
-          src = fetchFromGitHub {
+          src = prev.fetchFromGitHub {
             owner = "collabora";
             repo = "libsurvive";
             fetchSubmodules = true;
