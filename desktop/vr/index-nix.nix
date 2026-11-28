@@ -36,7 +36,7 @@
 
   environment.systemPackages = with pkgs; [
     monado
-    libsurvive # backend for lighthouse tracking
+    internal.libsurvive-git # backend for lighthouse tracking
     opencomposite
   ];
 
