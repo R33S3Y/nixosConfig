@@ -82,6 +82,17 @@
           };
           patches = [ ];
         });
+        libsurvive-git = prev.libsurvive.overrideAttrs (old: {
+          version = "git";
+          src = fetchFromGitHub {
+            owner = "collabora";
+            repo = "libsurvive";
+            fetchSubmodules = true;
+            rev = "44b1e2f0cb95e5697bc0b86f58fd8520a813b713";
+            hash = "";
+          };
+          patches = [ ];
+        });
       };
     })
   ];
