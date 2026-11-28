@@ -31,7 +31,7 @@
     enable = true;
     defaultRuntime = true;
     highPriority = true;
-    # package = pkgs.internal.monado-git;
+    package = pkgs.internal.monado-git;
   };
 
   environment.systemPackages = with pkgs; [
