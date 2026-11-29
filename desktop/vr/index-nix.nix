@@ -36,7 +36,7 @@
 
   environment.systemPackages = with pkgs; [
     monado
-    internal.libsurvive-git # backend for lighthouse tracking
+    libsurvive # backend for lighthouse tracking
     opencomposite
   ];
 
@@ -79,17 +79,6 @@
             repo = "monado";
             rev = "2069b76b3a66fb5916e3cedae84d9524c1ebab4a";
             sha256 = "sha256-mhNliaQ4ArBjaIt2WmpP4puxAtyMcfOB+i6mc7q8kWA=";
-          };
-          patches = [ ];
-        });
-        libsurvive-git = prev.libsurvive.overrideAttrs (old: {
-          version = "git";
-          src = prev.fetchFromGitHub {
-            owner = "collabora";
-            repo = "libsurvive";
-            fetchSubmodules = true;
-            rev = "44b1e2f0cb95e5697bc0b86f58fd8520a813b713";
-            hash = "sha256-+2FMtxX12f6NMJVwAv0647Tk7Ytg5aefLgyE7zst984=";
           };
           patches = [ ];
         });

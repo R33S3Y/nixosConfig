@@ -149,6 +149,8 @@ let
       inkscape
       thunderbird
       file
+
+      vlc
     ];
 
     bluetooth = true;
