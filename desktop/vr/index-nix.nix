@@ -35,7 +35,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    monado
     libsurvive # backend for lighthouse tracking
     opencomposite
   ];
@@ -48,23 +47,23 @@
       SURVIVE_GLOBALSCENESOLVER = "0";
       PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
     };
-    serviceConfig = {
-      ExecStart = lib.mkForce (
-        lib.getExe (
-          pkgs.writeShellScriptBin "start-monado-server" ''
-            # The server needs Steam in PATH to open Steam games from the application launcher
-            export PATH="${lib.makeBinPath [ options.programs.steam.package ]}:$PATH"
-            ${
-              # this tall thing exists to avoids a crash in init_epoll in ipc_server_mainloop_linux.c : 187
-              if config.services.monado.highPriority then
-                "tail -f /dev/null | exec ${config.security.wrapperDir}/monado-service"
-              else
-                "tail -f /dev/null | exec ${lib.getExe' options.services.monado.package "monado-service"}"
-            }
-          ''
-        )
-      );
-    };
+    # serviceConfig = {
+    #   ExecStart = lib.mkForce (
+    #     lib.getExe (
+    #       pkgs.writeShellScriptBin "start-monado-server" ''
+    #         # The server needs Steam in PATH to open Steam games from the application launcher
+    #         export PATH="${lib.makeBinPath [ options.programs.steam.package ]}:$PATH"
+    #         ${
+    #           # this tall thing exists to avoids a crash in init_epoll in ipc_server_mainloop_linux.c : 187
+    #           if config.services.monado.highPriority then
+    #             "tail -f /dev/null | exec ${config.security.wrapperDir}/monado-service"
+    #           else
+    #             "tail -f /dev/null | exec ${lib.getExe' options.services.monado.package "monado-service"}"
+    #         }
+    #       ''
+    #     )
+    #   );
+    # };
   };
 
   # Monado Git

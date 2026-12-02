@@ -15,4 +15,6 @@
   ];
 
   # org.openoffice.Office.Linguistic.General.DefaultLocale
+
+  # Update 'Tools’ > ‘Options’ > ‘LibreOffice’ > ‘User Data' with system user info for comment user info
 }
