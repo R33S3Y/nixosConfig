@@ -1,4 +1,8 @@
-{ pkgs, system }:
+{
+  pkgs,
+  system,
+  lib,
+}:
 {
   wayland.windowManager.hyprland = {
     enable = true;
