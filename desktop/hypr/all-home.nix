@@ -2,6 +2,7 @@
 {
   imports = [
     # hyprland
+    ./land/enable-home.nix
     ./land/lua-home.nix
     ./land/monitor-home.nix
     ./land/mouse-home.nix

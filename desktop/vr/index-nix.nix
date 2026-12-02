@@ -1,9 +1,9 @@
 {
   pkgs,
   system,
-  options,
-  lib,
-  config,
+  # options,
+  # lib,
+  # config,
   ...
 }:
 
