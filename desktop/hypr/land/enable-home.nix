@@ -1,7 +1,6 @@
 {
   pkgs,
-  system,
-  lib,
+  ...
 }:
 {
   wayland.windowManager.hyprland = {
