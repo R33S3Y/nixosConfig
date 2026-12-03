@@ -42,9 +42,7 @@ let
       # vencord
       ../../../desktop/vencord/enable-nix.nix
       # VR
-      ../../../desktop/vr/index-nix.nix
-      ../../../desktop/vr/svrbsctl-nix.nix
-      ../../../desktop/vr/wayvr-nix.nix
+      ../../../desktop/vr/vr-nix.nix
       # VScode
       ../../../desktop/vscode/enable-nix.nix
       # Other
@@ -96,7 +94,7 @@ let
       ../../../desktop/strawberry/bind-home.nix # Global Hotkeys for music player
       ../../../desktop/strawberry/startup-home.nix
       # VR
-      ../../../desktop/vr/index-home.nix
+      ../../../desktop/vr/vr-home.nix
       # VScode
       ../../../desktop/vscode/all-home.nix
     ];
