@@ -58,7 +58,7 @@
             echo "This (vr) is a bash function, that acts functionally an allis to some long commands. So you don't have to remember them.\n"
 
             echo "it has the following options:"
-            echo " -g (go) starts wayvr"
+            echo " -g (go) (default) starts wayvr"
             echo " -r (restart) restarts monado then runs wayvr"
             echo " -s (stop) stops monado which will also crash wayvr if running\n"
 
