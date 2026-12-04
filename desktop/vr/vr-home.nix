@@ -29,4 +29,24 @@
       runtime = [ "${pkgs.opencomposite}/lib/opencomposite" ];
     };
   };
+
+  # Run fastfetch on terminal startup
+  programs.bash = {
+
+    bashrcExtra = ''
+      vr() {
+        for arg in "$@"; do
+          case $arg in
+            -g) g=1 ;;
+            -r) r=1 ;;
+            -s) s=1 ;;
+            *) wayvr ;;
+          esac
+        done
+        [ -n "$g" ] && wayvr
+        [ -n "$r" ] && systemctl restart monado.service --user
+        [ -n "$s" ] && systemctl stop monado.service --user
+      }
+    '';
+  };
 }
