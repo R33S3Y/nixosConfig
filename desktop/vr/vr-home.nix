@@ -36,15 +36,17 @@
       vr() {
         for arg in "$@"; do
           case $arg in
-            -g) g=1 ;;
-            -r) r=1 ;;
-            -s) s=1 ;;
+            -g) wayvr ;;
+            -r)
+            echo "restarting monado..."
+            systemctl restart monado.service --user
+            wayvr ;;
+            -s)
+            echo "stopping monado..."
+            systemctl stop monado.service --user ;;
             *) wayvr ;;
           esac
         done
-        [ -n "$g" ] && wayvr
-        [ -n "$r" ] && systemctl restart monado.service --user
-        [ -n "$s" ] && systemctl stop monado.service --user
       }
     '';
   };
