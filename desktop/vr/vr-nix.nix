@@ -53,10 +53,10 @@ in
     };
 
     # makes it so the lighthouses to spin up with monado
-    preStart = "${svrbsctlExe} discover -t 2 | ${awkExe} -F'=' '{print $1}' | ${sedExe} 'N;s/\n/ /'"; # | ${xargsExe} ${svrbsctlExe} set power awake | sleep 20";
+    preStart = "${svrbsctlExe} discover -t 2 | ${awkExe} -F'=' '{print $1}' | ${sedExe} 'N;s/\n/ /' | echo"; # | ${xargsExe} ${svrbsctlExe} set power awake | sleep 20";
 
     # makes it so the lighthouses will spin down with monado
-    postStop = "${svrbsctlExe} discover -t 2 | ${awkExe} -F'=' '{print $1}' | ${sedExe} 'N;s/\n/ /'"; # | ${xargsExe} ${svrbsctlExe} set power sleeping";
+    postStop = "${svrbsctlExe} discover -t 2 | ${awkExe} -F'=' '{print $1}' | ${sedExe} 'N;s/\n/ /' | echo"; # | ${xargsExe} ${svrbsctlExe} set power sleeping";
   };
 
   nixpkgs.overlays = [
