@@ -34,6 +34,10 @@
   programs.bash = {
     bashrcExtra = ''
       vr() {
+        if [ $# -eq 0 ]; then
+          wayvr
+          return
+        fi
         for arg in "$@"; do
           case $arg in
             -g) wayvr ;;
@@ -44,7 +48,7 @@
             -s)
             echo "stopping monado..."
             systemctl stop monado.service --user ;;
-            ) wayvr ;;
+            *) echo "unknown option. try -g (go), -r (restart) or -s (stop)" ;;
           esac
         done
       }
