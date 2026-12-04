@@ -44,7 +44,7 @@
             -s)
             echo "stopping monado..."
             systemctl stop monado.service --user ;;
-            *) wayvr ;;
+            ) wayvr ;;
           esac
         done
       }
