@@ -56,12 +56,10 @@
             svrbsctl discover -t 2 | awk -F'=' '{print $1}' | xargs -r svrbsctl set power awake && sleep 20  ;;
             -h)
             echo "This (vr) is a bash function, that acts functionally an allis to some long commands. So you don't have to remember them."
-            echo ""
-            echo "it has the following options:"
+            echo "It has the following options:"
             echo " -g (go) (default) starts wayvr and monado"
             echo " -r (restart) restarts monado then runs wayvr"
             echo " -s (stop) stops monado which will also crash wayvr if running"
-            echo ""
             echo " -la (lighthouse awake) tries to wake up lighthouses."
             echo " -ls (lighthouse sleeping) tries to put the lighthouse to sleep."
 
