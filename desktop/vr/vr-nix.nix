@@ -48,10 +48,10 @@
     };
 
     # makes it so the lighthouses to spin up with monado
-    preStart = "svrbsctl discover -t 2 | awk -F'=' '{print $1}' | sed 'N;s/\n/ /' | xargs svrbsctl set power awake | sleep 20";
+    preStart = "${lib.getExe pkgs.internal.svrbsctl} discover -t 2 | awk -F'=' '{print $1}' | sed 'N;s/\n/ /' | xargs ${lib.getExe pkgs.internal.svrbsctl} set power awake | sleep 20";
 
     # makes it so the lighthouses will spin down with monado
-    postStop = "svrbsctl discover -t 2 | awk -F'=' '{print $1}' | sed 'N;s/\n/ /' | xargs svrbsctl set power sleeping";
+    postStop = "${lib.getExe pkgs.internal.svrbsctl} discover -t 2 | awk -F'=' '{print $1}' | sed 'N;s/\n/ /' | xargs ${lib.getExe pkgs.internal.svrbsctl} set power sleeping";
   };
 
   nixpkgs.overlays = [
