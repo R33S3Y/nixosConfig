@@ -115,7 +115,8 @@ let
       vlc
 
       inkscape
-      thunderbird
+
+      steam
     ];
 
     bluetooth = true;
