@@ -9,7 +9,7 @@
   config.nix.gc = {
     automatic = true;
     dates = "daily";
-    options = "--delete-older-than +10";
+    options = "--delete-older-than +5";
   };
 
   # This value determines the NixOS release from which the default
