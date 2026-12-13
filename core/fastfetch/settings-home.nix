@@ -40,9 +40,9 @@
         "os"
         "kernel"
         {
-          type = "custom";
+          type = "command";
           key = "Uptime";
-          format = "{ Uptime } as of { Datetime }";
+          text = "echo \"$(uptime | sed 's/.*up \\([^,]*\\),.*/\\1/') as of $(date '+%H:%M')\"";
         }
 
         "break"
