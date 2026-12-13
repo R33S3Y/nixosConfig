@@ -39,7 +39,7 @@
         {
           type = "command";
           key = "Uptime";
-          text = "echo \"$(uptime -p) as of $(date '+%H:%M')\"";
+          text = "echo \"$(uptime | sed 's/.*up \\([^,]*\\),.*/\\1/') as of $(date '+%H:%M')\"";
         }
 
         "break"
