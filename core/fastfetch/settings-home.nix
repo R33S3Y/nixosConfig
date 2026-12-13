@@ -55,7 +55,16 @@
         "Terminal"
         "Shell"
         "Packages"
-        "media"
+        {
+          type = "Media";
+          result = {
+            player = {
+              name = "strawberry";
+              id = "strawberry";
+              url = "";
+            };
+          };
+        }
 
         "break"
 
