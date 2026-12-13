@@ -37,9 +37,9 @@
         "os"
         "kernel"
         {
-          type = "custom";
+          type = "command";
           key = "Uptime";
-          format = "{#1}{uptime} as of {#0}}{datetime}";
+          text = "echo \"$(uptime -p) as of $(date '+%H:%M')\"";
         }
 
         "break"
