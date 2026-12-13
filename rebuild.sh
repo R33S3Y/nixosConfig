@@ -3,7 +3,7 @@
 set -euo pipefail
 
 CONFIG_SRC="/home/reese/Projects/nixosConfig"
-CONFIG_DST="/tmp/config_current"
+CONFIG_DST="/tmp/rebuild"
 GIT_REPO="$CONFIG_SRC"
 
 # List of remote hosts (can be just "host" or "user@host")
@@ -69,7 +69,7 @@ for HOST in "${REMOTE_HOSTS[@]}"; do
     echo -e "${OK}Rebuilding $HOST...${RESET} \n"
     HOSTNAME=$(echo "$HOST" | cut -d@ -f2)
     # Rebuild NixOS remotely
-    if ! ssh "$HOST" "sudo nixos-rebuild switch --flake $CONFIG_DST/#$HOSTNAME"; then
+    if ! ssh "$HOST" "sudo nixos-rebuild switch --flake $CONFIG_DST/nixosConfig/#$HOSTNAME"; then
         echo -e "${BAD}Remote NixOS rebuild failed on $HOST. Aborting.${RESET}"
         exit 1
     fi
