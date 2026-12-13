@@ -25,10 +25,17 @@
         size = {
           binaryPrefix = "si";
         };
-        color = "blue";
-        separator = "  ";
+        color = {
+          #keys = "blue";
+          title = "light_blue";
+        };
+        separator = ": ";
       };
       modules = [
+        "title"
+        "os"
+        "host"
+        "kernel"
         {
           type = "datetime";
           key = "Date";
@@ -39,6 +46,7 @@
           key = "Time";
           format = "{14}:{17}:{20}";
         }
+
         "break"
         "player"
         "media"
