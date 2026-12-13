@@ -42,7 +42,7 @@
         {
           type = "command";
           key = "Uptime";
-          text = "echo \"$(uptime | sed 's/.*up \\([^,]*\\),.*/\\1/') as of $(date '+%H:%M')\"";
+          text = "echo \"$(awk '{s=int($1); d=int(s/86400); h=int((s%86400)/3600); m=int((s%3600)/60); o=\"\"; if(d>0) o=d (d==1?\" day\":\" days\"); if(h>0) o=o (o?\" \":\"\") h (h==1?\" hour\":\" hours\"); o=o (o?\" & \":\"\") m (m==1?\" min\":\" mins\"); print o}' /proc/uptime) as of $(date)\"";
         }
 
         "break"
