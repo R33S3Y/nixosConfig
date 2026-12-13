@@ -35,10 +35,14 @@
         "title"
         "separator"
         "os"
-        "host"
         "kernel"
         "datetime"
         "uptime"
+        {
+          type = "custom";
+          key = "uptime";
+          format = "{uptime} as of {datetime}";
+        }
 
         "break"
 
@@ -53,8 +57,11 @@
         "Terminal"
         "Shell"
         "Packages"
-        "player"
         "media"
+
+        "break"
+
+        "Colors"
       ];
     };
   };
