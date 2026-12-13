@@ -15,6 +15,9 @@
   programs.fastfetch = {
     enable = true;
     settings = {
+      general = {
+        playerName = "strawberry";
+      };
       logo = {
         source = "NixOS";
         padding = {
@@ -55,16 +58,7 @@
         "Terminal"
         "Shell"
         "Packages"
-        {
-          type = "Media";
-          result = {
-            player = {
-              name = "strawberry";
-              id = "strawberry";
-              url = "";
-            };
-          };
-        }
+        "Media"
 
         "break"
 
