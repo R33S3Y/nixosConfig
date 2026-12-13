@@ -16,7 +16,7 @@
     enable = true;
     settings = {
       logo = {
-        source = "NixOS2";
+        source = "NixOS";
         padding = {
           right = 1;
         };
