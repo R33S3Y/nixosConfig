@@ -42,7 +42,7 @@
         {
           type = "custom";
           key = "Uptime";
-          format = "{{ Uptime } as of {{ Datetime }";
+          format = "{ Uptime } as of { Datetime }";
         }
 
         "break"
