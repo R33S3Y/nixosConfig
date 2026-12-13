@@ -16,7 +16,7 @@
     enable = true;
     settings = {
       logo = {
-        source = "nixos_small";
+        source = "NixOS2";
         padding = {
           right = 1;
         };
@@ -44,5 +44,6 @@
         "media"
       ];
     };
+    ;
   };
 }
