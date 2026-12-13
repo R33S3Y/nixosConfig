@@ -33,21 +33,26 @@
       };
       modules = [
         "title"
+        "separator"
         "os"
         "host"
         "kernel"
-        {
-          type = "datetime";
-          key = "Date";
-          format = "{1}-{3}-{11}";
-        }
-        {
-          type = "datetime";
-          key = "Time";
-          format = "{14}:{17}:{20}";
-        }
+        "datetime"
+        "uptime"
 
         "break"
+
+        "CPU"
+        "GPU"
+        "Memory"
+        "Disk"
+
+        "break"
+
+        "wm"
+        "Terminal"
+        "Shell"
+        "Packages"
         "player"
         "media"
       ];
