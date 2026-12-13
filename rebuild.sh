@@ -47,7 +47,7 @@ if ! nixos-rebuild switch --flake "$CONFIG_SRC/#diamond"; then
     exit 1
 fi
 
-sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +25
+sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +10
 #sudo nix-collect-garbage
 
 echo -e "\n${OK}Local NixOS rebuild succeeded on diamond.${RESET}"
@@ -79,7 +79,7 @@ for HOST in "${REMOTE_HOSTS[@]}"; do
     # Removing older generations
     echo -e "${OK}Removing older generations $HOST...${RESET}"
     echo -e ""
-    ssh "$HOST" sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +25
+    ssh "$HOST" sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +10
     ssh "$HOST" sudo nix-collect-garbage
 
 done
