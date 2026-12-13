@@ -33,7 +33,7 @@ in
               options = [ "NOPASSWD" ];
             }
             {
-              command = "/run/current-system/sw/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +25";
+              command = "/run/current-system/sw/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +10";
               options = [ "NOPASSWD" ];
             }
             {
