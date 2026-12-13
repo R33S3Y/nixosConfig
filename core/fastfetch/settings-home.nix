@@ -36,12 +36,10 @@
         "separator"
         "os"
         "kernel"
-        "datetime"
-        "uptime"
         {
           type = "custom";
-          key = "uptime";
-          format = "{uptime} as of {datetime}";
+          key = "Uptime";
+          format = "{#1}{uptime} as of {#0}}{datetime}";
         }
 
         "break"
