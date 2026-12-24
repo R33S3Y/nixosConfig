@@ -31,7 +31,7 @@ fi
 # Get the current NixOS generation locally
 CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
 NEXT_GEN=$((CURRENT_GEN + 1))
-COMMIT_MSG="$(date '+%Y-%m-%d') - Attempting Build for gen: $NEXT_GEN"
+COMMIT_MSG="$(date '+%Y-%m-%d') - Attempting Build for gen: $NEXT_GEN on diamond"
 
 # Commit changes before rebuilding
 sudo -u "$(logname)" bash <<EOF
