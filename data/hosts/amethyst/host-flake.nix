@@ -22,7 +22,7 @@ let
       # Firefox
       ../../../desktop/firefox/enable-nix.nix
       # Hypr
-      #../../../desktop/hypr/all-nix.nix
+      ../../../desktop/hypr/all-nix.nix
       # Kitty
       ../../../desktop/kitty/enable-nix.nix
       # obsidian
@@ -30,7 +30,7 @@ let
       # PCmanFM
       ../../../desktop/pcmanfm/enable-nix.nix
       # Plasma
-      ../../../desktop/plasma/enable-nix.nix
+      # ../../../desktop/plasma/enable-nix.nix
       # Rofi
       ../../../desktop/rofi/enable-nix.nix
       # SDDM
@@ -74,7 +74,7 @@ let
       # git
       ../../../desktop/git/settings-home.nix
       # Hypr
-      #../../../desktop/hypr/all-home.nix
+      ../../../desktop/hypr/all-home.nix
       # Kitty
       ../../../desktop/kitty/bind-home.nix # Key binds
       ../../../desktop/kitty/style-home.nix # Styles  -  You should be fine to get away with disabling this
