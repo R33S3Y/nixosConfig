@@ -113,7 +113,6 @@ let
       gimp3
 
       vlc
-
       inkscape
 
       steam
