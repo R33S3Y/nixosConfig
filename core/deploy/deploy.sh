@@ -9,12 +9,13 @@ deploy() {
   local OK="\033[33m"    # Yellow
   local GOOD="\033[32m"  # Green
 
-  local HOSTS = (
-    # ADD all hosts here
-  )
-  if [ $# -ne 0 ]; then
-    HOSTS = "$@"
+
+  if [ $# -eq 0 ]; then
+    echo "Please list hosts to deploy to..."
+    return
   fi
+
+  local HOSTS = "$@"
 
   # Get the current NixOS generation locally
   CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
