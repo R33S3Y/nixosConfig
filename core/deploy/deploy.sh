@@ -7,7 +7,7 @@ deploy() {
   local OK="\033[33m"    # Yellow
   local GOOD="\033[32m"  # Green
 
-  local RESET="\033[0m"1
+  local RESET="\033[0m"
 
   if [ $# -eq 0 ]; then
     echo "Please list hosts to deploy to. :3"
@@ -39,7 +39,7 @@ deploy() {
 
   echo -e "${OK}Removing old generations...${RESET}"
   for host in "$@"; do
-    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null 2>&1 &
+    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
   done
   wait > /dev/null 2>&1
 
