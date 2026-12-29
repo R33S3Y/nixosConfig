@@ -28,8 +28,8 @@ deploy() {
   echo -e ""
 
 
-  eval "$(ssh-agent -s)"
-  ssh-add $KEY_PATH
+  eval "$(ssh-agent -s)" &>/dev/null
+  ssh-add $KEY_PATH >/dev/null
 
   echo -e "${OK}Rebuilding hosts...${RESET}"
   for host in "$@"; do
