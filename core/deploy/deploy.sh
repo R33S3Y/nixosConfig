@@ -31,26 +31,26 @@ deploy() {
   eval "$(ssh-agent -s)" &>/dev/null
   ssh-add $KEY_PATH >/dev/null
 
-  echo -e "${OK}Rebuilding hosts...${RESET}"
+  echo -e "\n${OK}Rebuilding hosts...${RESET}\n"
   for host in "$@"; do
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "${OK}Removing old generations...${RESET}"
+  echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "${OK}Collecting Garbage...${RESET}"
+  echo -e "\n${OK}Collecting Garbage...${RESET}\n"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null 2>&1 &
   done
   wait > /dev/null 2>&1
 
 
-  echo -e "${GOOD}Pushing changes to GitHub...${RESET}"
+  echo -e "\n${GOOD}Pushing changes to GitHub...${RESET}\n"
 
   # Push changes to GitHub
   git -C $CONFIG_SRC  push
