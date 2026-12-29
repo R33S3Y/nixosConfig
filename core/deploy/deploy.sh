@@ -3,8 +3,6 @@ deploy() {
   local CONFIG_SRC="/home/reese/Projects/nixosConfig"
   local KEY_PATH="/home/reese/.ssh/id_ed25519"
 
-  local USER=whoami
-
   echo "user is $USER"
 
   local BAD="\n\033[31m" # Red
