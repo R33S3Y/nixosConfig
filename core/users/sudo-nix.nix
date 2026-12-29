@@ -5,7 +5,7 @@
   ...
 }:
 let
-  system = "/nix/store/*-nixos-system-${system.host}-*";
+  systemPath = "/nix/store/*-nixos-system-${system.host}-*";
   sh = ''/bin/sh -c exec /usr/bin/env -i PATH\="''${PATH-}"'';
   sudoRules = lib.mapAttrsToList (name: value: {
     users = [ name ];
@@ -15,11 +15,11 @@ let
     users = [ name ];
     commands = [
       {
-        command = ''${sh} "$@" sh nix-env -p /nix/var/nix/profiles/system --set ${system}'';
+        command = ''${sh} "$@" sh nix-env -p /nix/var/nix/profiles/system --set ${systemPath}'';
         options = [ "NOPASSWD" ];
       }
       {
-        command = ''${sh} LOCALE_ARCHIVE\="''${LOCALE_ARCHIVE-}" NIXOS_NO_CHECK\="''${NIXOS_NO_CHECK-}" NIXOS_INSTALL_BOOTLOADER\=0 "$@" sh systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --pipe --quiet --service-type\=exec --unit\=nixos-rebuild-switch-to-configuration ${system}/bin/switch-to-configuration switch'';
+        command = ''${sh} LOCALE_ARCHIVE\="''${LOCALE_ARCHIVE-}" NIXOS_NO_CHECK\="''${NIXOS_NO_CHECK-}" NIXOS_INSTALL_BOOTLOADER\=0 "$@" sh systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --pipe --quiet --service-type\=exec --unit\=nixos-rebuild-switch-to-configuration ${systemPath}/bin/switch-to-configuration switch'';
         options = [ "NOPASSWD" ];
       }
     ];
