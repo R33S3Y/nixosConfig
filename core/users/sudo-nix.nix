@@ -1,9 +1,12 @@
 {
   lib,
   config,
+  system,
   ...
 }:
 let
+  system = "/nix/store/*-nixos-system-${system.host}-*";
+  sh = ''/bin/sh -c exec /usr/bin/env -i PATH\="''${PATH-}"'';
   sudoRules = lib.mapAttrsToList (name: value: {
     users = [ name ];
     commands = [ "ALL" ];
@@ -12,11 +15,11 @@ let
     users = [ name ];
     commands = [
       {
-        command = "/run/current-system/sw/bin/nix";
+        command = ''${sh} "$@" sh nix-env -p /nix/var/nix/profiles/system --set ${system}'';
         options = [ "NOPASSWD" ];
       }
       {
-        command = "/run/current-system/sw/bin/nix-env";
+        command = ''${sh} LOCALE_ARCHIVE\="''${LOCALE_ARCHIVE-}" NIXOS_NO_CHECK\="''${NIXOS_NO_CHECK-}" NIXOS_INSTALL_BOOTLOADER\=0 "$@" sh systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --pipe --quiet --service-type\=exec --unit\=nixos-rebuild-switch-to-configuration ${system}/bin/switch-to-configuration switch'';
         options = [ "NOPASSWD" ];
       }
     ];
