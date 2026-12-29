@@ -5,6 +5,8 @@ deploy() {
 
   local USER=whoami
 
+  echo "user is $USER"
+
   local BAD="\n\033[31m" # Red
   local OK="\033[33m"    # Yellow
   local GOOD="\033[32m"  # Green
