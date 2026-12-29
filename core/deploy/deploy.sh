@@ -1,9 +1,9 @@
 deploy() {
 
   local CONFIG_SRC="/home/reese/Projects/nixosConfig"
-  local KEY_PATH = "/home/reese/.ssh/id_ed25519"
+  local KEY_PATH="/home/reese/.ssh/id_ed25519"
 
-  local USER = whoami
+  local USER=whoami
 
   local BAD="\n\033[31m" # Red
   local OK="\033[33m"    # Yellow
@@ -15,7 +15,7 @@ deploy() {
     return
   fi
 
-  local HOSTS = "$@"
+  local HOSTS="$@"
 
   # Get the current NixOS generation locally
   CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
@@ -24,7 +24,7 @@ deploy() {
 
 
   # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
-  cd "$GIT_REPO"
+  cd "$CONFIG_SRC"
   git add .
   git commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
 
@@ -54,6 +54,6 @@ deploy() {
   echo -e "${GOOD}Pushing changes to GitHub...\n${RESET}"
 
   # Push changes to GitHub
-  cd "$GIT_REPO"
+  cd "$CONFIG_SRC"
   git push
 }
