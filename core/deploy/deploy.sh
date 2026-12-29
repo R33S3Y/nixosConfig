@@ -37,7 +37,6 @@ deploy() {
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host}  &>/tmp/nixos-switch.log || (cat /tmp/nixos-switch.log | grep --color error && false) &
     pids+=("$!")
   done
-  wait &>/dev/null
 
   failed=0
   for pid in "${pids[@]}"; do
