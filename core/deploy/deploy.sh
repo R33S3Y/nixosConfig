@@ -35,19 +35,19 @@ deploy() {
   for host in "$@"; do
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} > /dev/null &
   done
-  wait > /dev/null 2>&1
+  wait &>/dev/null
 
   echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
-    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
+    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 &>/dev/null &
   done
-  wait > /dev/null 2>&1
+  wait &>/dev/null
 
   echo -e "\n${OK}Collecting Garbage...${RESET}\n"
   for host in "$@"; do
-    ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null 2>&1 &
+    ssh ${USER}@${host} sudo nix-collect-garbage &>/dev/null &
   done
-  wait > /dev/null 2>&1
+  wait &>/dev/null
 
 
   echo -e "\n${GOOD}Pushing changes to GitHub...${RESET}\n"
