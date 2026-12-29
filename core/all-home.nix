@@ -4,6 +4,8 @@
 
     # btop
     btop/style-home.nix
+    # deploy
+    deploy/enable-home.nix
     # Fast Fetch
     fastfetch/settings-home.nix # Fastfetch  -  run on bash init
     # man
