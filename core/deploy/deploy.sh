@@ -33,7 +33,7 @@ deploy() {
 
   echo -e "\n${OK}Rebuilding hosts...${RESET}\n"
   for host in "$@"; do
-    nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} &>/tmp/nixos-switch.log &
+    nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} >>/tmp/nixos-switch.log 2>&1 &
   done
   wait &>/dev/null
 
