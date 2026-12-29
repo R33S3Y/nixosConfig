@@ -52,8 +52,11 @@ deploy() {
   local ERROR_STRING="$(grep --color=always -i error /tmp/nixos-switch.log)"
   if [ -n "$ERROR_STRING" ]; then
     echo $ERROR_STRING
+    rm /tmp/nixos-switch.log
     return
   fi
+
+  rm /tmp/nixos-switch.log
 
   echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
