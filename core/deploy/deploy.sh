@@ -32,22 +32,19 @@ deploy() {
   ssh-add $KEY_PATH >/dev/null
 
   echo -e "\n${OK}Rebuilding hosts...${RESET}\n"
-  local pids=()
   for host in "$@"; do
-    {
-      nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} &>/tmp/nixos-switch.log
-      status=$?
-
-      # Print each "evaluation warning:" block, including its indented continuation lines
-      awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} p' /tmp/nixos-switch.log
-
-      if [ "$status" -ne 0 ]; then
-        grep --color=always -i error /tmp/nixos-switch.log
-      fi
-      exit "$status"
-    } &
+    nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} &>/tmp/nixos-switch.log &
   done
   wait &>/dev/null
+
+  # Print each "evaluation warning:" block, including its indented continuation lines
+  awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} p' /tmp/nixos-switch.log
+
+  local ERROR_STRING = "${grep --color=always -i error /tmp/nixos-switch.log}"
+  if [ -n "$ERROR_STRING" ]; then
+    echo $ERROR_STRING
+    return
+  fi
 
   echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
