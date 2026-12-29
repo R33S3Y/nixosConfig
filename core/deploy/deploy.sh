@@ -19,8 +19,7 @@ deploy() {
   # Get the current NixOS generation locally
   CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
   NEXT_GEN=$((CURRENT_GEN + 1))
-  printf -v joined '%s,' "${HOSTS[@]}"
-  COMMIT_MSG="$(date) - Attempting Build on ${joined%,}"
+  COMMIT_MSG="$(date) - Attempting Build on ${HOSTS[*]}"
 
 
   # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
