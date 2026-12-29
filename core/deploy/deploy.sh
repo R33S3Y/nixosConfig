@@ -46,16 +46,8 @@ deploy() {
       fi
       exit "$status"
     } &
-    pids+=$!
   done
-
-  failed=0
-  for pid in "${pids[@]}"; do
-    wait "$pid" || failed=1
-  done
-  if [ failed -eq 1 ]; then
-    return
-  fi
+  wait &>/dev/null
 
   echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
