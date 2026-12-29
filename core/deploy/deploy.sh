@@ -1,33 +1,58 @@
 deploy() {
-  local USER = whoami
+
   local CONFIG_SRC="/home/reese/Projects/nixosConfig"
+  local KEY_PATH = "/home/reese/.ssh/id_ed25519"
 
-  BAD="\n\033[31m" # Red
-OK="\033[33m"    # Yellow
-GOOD="\033[32m"  # Green
+  local USER = whoami
 
-  if [ $# -eq 0 ]; then
-    echo "yes this is deploy"
-    return
+  local BAD="\n\033[31m" # Red
+  local OK="\033[33m"    # Yellow
+  local GOOD="\033[32m"  # Green
+
+  local HOSTS = (
+    # ADD all hosts here
+  )
+  if [ $# -ne 0 ]; then
+    HOSTS = "$@"
   fi
 
-  echo "rebuilding hosts..."
-  for arg in "$@"; do
-    nixos-rebuild --build-host ${USER}@${arg} --target-host ${USER}@${arg} switch --sudo --flake $CONFIG_SRC/#${arg} > /dev/null &
+  # Get the current NixOS generation locally
+  CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
+  NEXT_GEN=$((CURRENT_GEN + 1))
+  COMMIT_MSG="$(date) - Attempting Build on ${HOSTS[*]}"
+
+
+  # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
+  cd "$GIT_REPO"
+  git add .
+  git commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
+
+
+  eval "$(ssh-agent -s)"
+  ssh-add $KEY_PATH
+
+  echo -e "${OK}Rebuilding hosts...${RESET} \n"
+  for host in "$@"; do
+    nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} > /dev/null &
   done
   wait
 
-  echo "removing older generations..."
-  for arg in "$@"; do
-    ssh ${USER}@${arg} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
+  echo -e "${OK}Removing old generations...${RESET} \n"
+  for host in "$@"; do
+    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
   done
   wait
 
-  echo "collecting garbage..."
-  for arg in "$@"; do
-    ssh ${USER}@${arg} sudo nix-collect-garbage > /dev/null &
+  echo -e "${OK}Collecting Garbage...${RESET} \n"
+  for host in "$@"; do
+    ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null &
   done
   wait
 
 
+  echo -e "${GOOD}Pushing changes to GitHub...\n${RESET}"
+
+  # Push changes to GitHub
+  cd "$GIT_REPO"
+  git push
 }
