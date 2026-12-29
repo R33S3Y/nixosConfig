@@ -10,9 +10,7 @@ in
     ports = [ 22 ];
     settings = {
       PasswordAuthentication = true;
-      AllowUsers = allowUsers ++ [
-        "rebuild"
-      ];
+      AllowUsers = allowUsers;
       PermitRootLogin = "no";
       X11Forwarding = false;
     };

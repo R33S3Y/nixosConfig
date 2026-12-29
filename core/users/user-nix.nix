@@ -15,15 +15,7 @@ let
 in
 {
   users.users = users // {
-    rebuild = {
-      isNormalUser = true;
-      uid = 1001;
-      group = "rebuild";
-      description = "Remote rebuild user";
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPGspq2G8adszEonoETTJ9s8RWFCJfthqCqd5fjq+wXm reese@diamond"
-      ];
-    };
+    # uid = 1001 was rebuild
     jellyfin = {
       isSystemUser = true;
       uid = 1002;
@@ -38,9 +30,7 @@ in
     };
   };
   users.groups = {
-    rebuild = {
-      gid = 1001;
-    };
+    # gid = 1001 was rebuild
     jellyfin = {
       gid = 1002;
     };

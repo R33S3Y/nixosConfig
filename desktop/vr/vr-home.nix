@@ -30,7 +30,6 @@
     };
   };
 
-  # Run fastfetch on terminal startup
   programs.bash = {
     bashrcExtra = ''
       vr() {
