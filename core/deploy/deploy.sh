@@ -38,13 +38,13 @@ deploy() {
   wait &>/dev/null
 
   # Print each "evaluation warning:" block, including its indented continuation lines
-  awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} p' /tmp/nixos-switch.log  | sed 's/evaluation warning/\o033[31mevaluation warning\o033[0m /g'
+  awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} p' /tmp/nixos-switch.log  | sed 's/evaluation warning/\o033[31mevaluation warning\o033[0m/g'
   # Remove "evaluation warning:" from the file
   awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} !p' /tmp/nixos-switch.log > /tmp/nixos-switch.filtered.log
   mv /tmp/nixos-switch.filtered.log /tmp/nixos-switch.log
 
   # Print error ignored
-  awk '/^error \(ignored\):/{p=1} /^[^ ]/ && !/^error \(ignored\):/{p=0} p' /tmp/nixos-switch.log  | sed 's/error (ignored)/\o033[31merror (ignored)\o033[0m /g'
+  awk '/^error \(ignored\):/{p=1} /^[^ ]/ && !/^error \(ignored\):/{p=0} p' /tmp/nixos-switch.log  | sed 's/error (ignored)/\o033[31merror (ignored)\o033[0m/g'
   # Remove
   awk '/^error \(ignored\):/{p=1} /^[^ ]/ && !/^error \(ignored\):/{p=0} !p' /tmp/nixos-switch.log > /tmp/nixos-switch.filtered.log
   mv /tmp/nixos-switch.filtered.log /tmp/nixos-switch.log
