@@ -14,7 +14,6 @@ deploy() {
     return
   fi
 
-  local HOSTS="$@"
 
   # Get the current NixOS generation locally
   CURRENT_GEN=$(nixos-rebuild list-generations | awk 'NR==2 {print $1}')
@@ -22,8 +21,11 @@ deploy() {
 
   DELIM=""
   JOINED=""
-  LAST=unset HOSTS[-1]
-  for ITEM in "${HOSTS[@]}"; do
+  LAST=unset $@[-1]
+
+  echo "last = $LAST"
+
+  for ITEM in $@; do
     JOINED="$JOINED$DELIM$ITEM"
     DELIM=", "
   done
