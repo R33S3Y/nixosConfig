@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
@@ -13,7 +12,11 @@ let
     users = [ name ];
     commands = [
       {
-        command = "/run/current-system/sw/bin/deployClient";
+        command = "/run/current-system/sw/bin/nix";
+        options = [ "NOPASSWD" ];
+      }
+      {
+        command = "/run/current-system/sw/bin/nix-env";
         options = [ "NOPASSWD" ];
       }
     ];
