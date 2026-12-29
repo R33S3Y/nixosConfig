@@ -9,6 +9,7 @@ deploy() {
   local OK="\033[33m"    # Yellow
   local GOOD="\033[32m"  # Green
 
+  local RESET="\033[0m"
 
   if [ $# -eq 0 ]; then
     echo "Please list hosts to deploy to..."
