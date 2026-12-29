@@ -3,15 +3,14 @@
 set -euo pipefail
 
 CONFIG_SRC="/home/reese/Projects/nixosConfig"
-CONFIG_DST="/tmp/rebuild"
 GIT_REPO="$CONFIG_SRC"
 
 # List of remote hosts (can be just "host" or "user@host")
 REMOTE_HOSTS=(
-    "rebuild@obsidian"
-    "rebuild@morganite"
-    "rebuild@bort"
-    "rebuild@ghostQuartz"
+    "reese@obsidian"
+    "reese@morganite"
+    "reese@bort"
+    "reese@ghostQuartz"
 )
 
 
@@ -58,18 +57,11 @@ ssh-add /home/reese/.ssh/id_ed25519
 
 # Loop through each remote host
 for HOST in "${REMOTE_HOSTS[@]}"; do
-    echo -e "\n${OK}Preparing $HOST...${RESET}"
-    ssh "$HOST" "rm -rf $CONFIG_DST && mkdir -p $CONFIG_DST"
-
-    # Sync configuration files
-    echo -e "${OK}Copying files to $HOST...${RESET}"
-    scp -q -r "$CONFIG_SRC" "$HOST:$CONFIG_DST"
-
     # Extract just the hostname (after @ if present)
     echo -e "${OK}Rebuilding $HOST...${RESET} \n"
     HOSTNAME=$(echo "$HOST" | cut -d@ -f2)
     # Rebuild NixOS remotely
-    if ! ssh "$HOST" "sudo nixos-rebuild switch --flake $CONFIG_DST/nixosConfig/#$HOSTNAME"; then
+    if ! nixos-rebuild --build-host $HOST --target-host $HOST switch --sudo --flake $CONFIG_SRC/#$HOSTNAME; then
         echo -e "${BAD}Remote NixOS rebuild failed on $HOST. Aborting.${RESET}"
         exit 1
     fi
