@@ -24,9 +24,8 @@ deploy() {
 
 
   # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
-  cd "$CONFIG_SRC"
-  git add .
-  git commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
+  git -C $CONFIG_SRC add .
+  git -C $CONFIG_SRC commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
 
 
   eval "$(ssh-agent -s)"
@@ -54,6 +53,5 @@ deploy() {
   echo -e "${GOOD}Pushing changes to GitHub...\n${RESET}"
 
   # Push changes to GitHub
-  cd "$CONFIG_SRC"
-  git push
+  git -C $CONFIG_SRC  push
 }
