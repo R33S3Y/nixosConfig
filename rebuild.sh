@@ -58,12 +58,18 @@ ssh-add /home/reese/.ssh/id_ed25519
 
 # Loop through each remote host
 for HOST in "${REMOTE_HOSTS[@]}"; do
+    echo -e "\n${OK}Preparing $HOST...${RESET}"
+    ssh "$HOST" "rm -rf $CONFIG_DST && mkdir -p $CONFIG_DST"
+
+    # Sync configuration files
+    echo -e "${OK}Copying files to $HOST...${RESET}"
+    scp -q -r "$CONFIG_SRC" "$HOST:$CONFIG_DST"
 
     # Extract just the hostname (after @ if present)
     echo -e "${OK}Rebuilding $HOST...${RESET} \n"
     HOSTNAME=$(echo "$HOST" | cut -d@ -f2)
     # Rebuild NixOS remotely
-    if ! "nixos-rebuild --build-host $HOST switch --flake $CONFIG_SRC/#$HOSTNAME"; then
+    if ! "nixos-rebuild --build-host $HOST switch --flake $CONFIG_DST/nixosConfig/#$HOSTNAME"; then
         echo -e "${BAD}Remote NixOS rebuild failed on $HOST. Aborting.${RESET}"
         exit 1
     fi
