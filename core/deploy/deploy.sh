@@ -27,32 +27,32 @@ deploy() {
   # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
   git -C $CONFIG_SRC add .
   git -C $CONFIG_SRC commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
-  echo -e "\n"
+  echo -e ""
 
 
   eval "$(ssh-agent -s)"
   ssh-add $KEY_PATH
 
-  echo -e "\n${OK}Rebuilding hosts...${RESET} \n"
+  echo -e "${OK}Rebuilding hosts...${RESET}"
   for host in "$@"; do
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "\n${OK}Removing old generations...${RESET} \n"
+  echo -e "${OK}Removing old generations...${RESET}"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "\n${OK}Collecting Garbage...${RESET} \n"
+  echo -e "${OK}Collecting Garbage...${RESET}"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null &
   done
   wait > /dev/null 2>&1
 
 
-  echo -e "\n${GOOD}Pushing changes to GitHub...\n${RESET}"
+  echo -e "${GOOD}Pushing changes to GitHub...${RESET}"
 
   # Push changes to GitHub
   git -C $CONFIG_SRC  push
