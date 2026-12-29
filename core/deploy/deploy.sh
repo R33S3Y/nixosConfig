@@ -9,10 +9,10 @@ deploy() {
   local OK="\033[33m"    # Yellow
   local GOOD="\033[32m"  # Green
 
-  local RESET="\033[0m"
+  local RESET="\033[0m"1
 
   if [ $# -eq 0 ]; then
-    echo "Please list hosts to deploy to..."
+    echo "Please list hosts to deploy to. :3"
     return
   fi
 
@@ -27,31 +27,32 @@ deploy() {
   # Commit changes before rebuilding (untracked files are missing for flakes so this is need to avoid a mess)
   git -C $CONFIG_SRC add .
   git -C $CONFIG_SRC commit -m "$COMMIT_MSG" || echo -e "${BAD}No changes to commit${RESET}"
+  echo -e "\n"
 
 
   eval "$(ssh-agent -s)"
   ssh-add $KEY_PATH
 
-  echo -e "${OK}Rebuilding hosts...${RESET} \n"
+  echo -e "\n${OK}Rebuilding hosts...${RESET} \n"
   for host in "$@"; do
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host} > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "${OK}Removing old generations...${RESET} \n"
+  echo -e "\n${OK}Removing old generations...${RESET} \n"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
   done
   wait > /dev/null 2>&1
 
-  echo -e "${OK}Collecting Garbage...${RESET} \n"
+  echo -e "\n${OK}Collecting Garbage...${RESET} \n"
   for host in "$@"; do
     ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null &
   done
   wait > /dev/null 2>&1
 
 
-  echo -e "${GOOD}Pushing changes to GitHub...\n${RESET}"
+  echo -e "\n${GOOD}Pushing changes to GitHub...\n${RESET}"
 
   # Push changes to GitHub
   git -C $CONFIG_SRC  push
