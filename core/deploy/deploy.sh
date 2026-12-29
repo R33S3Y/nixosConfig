@@ -32,10 +32,20 @@ deploy() {
   ssh-add $KEY_PATH >/dev/null
 
   echo -e "\n${OK}Rebuilding hosts...${RESET}\n"
+  local pids=()
   for host in "$@"; do
     nixos-rebuild --build-host ${USER}@${host} --target-host ${USER}@${host} switch --sudo --flake $CONFIG_SRC/#${host}  &>/tmp/nixos-switch.log || (cat /tmp/nixos-switch.log | grep --color error && false) &
+    pids+=("$!")
   done
   wait &>/dev/null
+
+  failed=0
+  for pid in "${pids[@]}"; do
+    wait "$pid" || failed=1
+  done
+  if [ failed -eq 1 ]; then
+    return
+  fi
 
   echo -e "\n${OK}Removing old generations...${RESET}\n"
   for host in "$@"; do
