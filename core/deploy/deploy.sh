@@ -39,13 +39,13 @@ deploy() {
 
   echo -e "${OK}Removing old generations...${RESET}"
   for host in "$@"; do
-    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null &
+    ssh ${USER}@${host} sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 > /dev/null 2>&1 &
   done
   wait > /dev/null 2>&1
 
   echo -e "${OK}Collecting Garbage...${RESET}"
   for host in "$@"; do
-    ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null &
+    ssh ${USER}@${host} sudo nix-collect-garbage > /dev/null 2>&1 &
   done
   wait > /dev/null 2>&1
 
