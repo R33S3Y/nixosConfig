@@ -39,6 +39,8 @@ deploy() {
 
   # Print each "evaluation warning:" block, including its indented continuation lines
   awk '/^evaluation warning:/{p=1} /^[^ ]/ && !/^evaluation warning:/{p=0} p' /tmp/nixos-switch.log
+  # Remove "evaluation warning:" from the file
+  sed -i '/^evaluation warning:/,/^[^ ]/{/^evaluation warning:/d; /^ /d}' /tmp/nixos-switch.log
 
   local ERROR_STRING="$(grep --color=always -i error /tmp/nixos-switch.log)"
   if [ -n "$ERROR_STRING" ]; then
