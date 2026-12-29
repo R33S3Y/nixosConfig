@@ -21,7 +21,7 @@ deploy() {
   local HOSTS="$@"
   local DELIM=""
   local JOINED=""
-  local LAST=$HOSTS[-1]
+  local LAST=${HOSTS[-1]}
   unset HOSTS[-1]
 
   echo "last = $LAST"
