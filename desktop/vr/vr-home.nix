@@ -26,7 +26,7 @@
       external_drivers = null;
       jsonid = "vrpathreg";
       log = [ "/home/${system.user}/.local/share/Steam/logs" ];
-      runtime = [ "${pkgs.opencomposite}/lib/opencomposite" ];
+      runtime = [ "${pkgs.xrizer}/lib/xrizer" ];
     };
   };
 

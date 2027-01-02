@@ -25,7 +25,7 @@ in
     PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
     # technically, not need but why take chances
     XR_RUNTIME_JSON = "/home/${system.user}/.config/openxr/1/active_runtime.json";
-    VR_OVERRIDE = "${pkgs.opencomposite}/lib/opencomposite";
+    VR_OVERRIDE = "${pkgs.xrizer}/lib/xrizer";
     PRESSURE_VESSEL_FILESYSTEMS_RW = "/home/reese/.config/openxr/1/active_runtime.json";
   };
 
