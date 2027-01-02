@@ -36,8 +36,8 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    libsurvive # backend for lighthouse tracking
-    opencomposite
+    libsurvive
+    xrizer
     wayvr
     internal.svrbsctl
   ];
